@@ -39,6 +39,8 @@
   --acqua-soft:#daedf0;
   --viola:#6a4fb3;
   --viola-soft:#ece6f8;
+  --terra:#8a5a1f;
+  --terra-soft:#f5ead9;
   --shadow:0 1px 2px rgba(60,36,16,.06), 0 8px 24px -18px rgba(60,36,16,.4);
   --radius:9px;
   color-scheme:light;
@@ -71,6 +73,8 @@
     --acqua-soft:#172c31;
     --viola:#b9a5ec;
     --viola-soft:#262039;
+    --terra:#d9a866;
+    --terra-soft:#33281a;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -20px rgba(0,0,0,.9);
     color-scheme:dark;
   }
@@ -102,6 +106,8 @@
   --acqua-soft:#172c31;
   --viola:#b9a5ec;
   --viola-soft:#262039;
+  --terra:#d9a866;
+  --terra-soft:#33281a;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 28px -20px rgba(0,0,0,.9);
   color-scheme:dark;
 }
@@ -148,7 +154,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .tab{
   appearance:none;background:none;border:0;border-bottom:2px solid transparent;
-  padding:11px 13px 9px;cursor:pointer;color:var(--muted);
+  padding:11px 11px 9px;cursor:pointer;color:var(--muted);
   font-size:14px;font-weight:600;white-space:nowrap;
 }
 .tab:hover{color:var(--ink)}
@@ -169,7 +175,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .voce-menu[data-vista-menu="impostazioni"]{--area:var(--prugna)}
 .tab[data-vista="promemoria"]{--area:var(--ocra)}
 .voce-menu[data-vista-menu="promemoria"]{--area:var(--ocra)}
+.tab[data-vista="fsl"]{--area:var(--terra)}
+.voce-menu[data-vista-menu="fsl"]{--area:var(--terra)}
 .view{--area:var(--accent)}
+#v-fsl{--area:var(--terra)}
 #v-classi{--area:var(--indaco)}
 #v-elenco{--area:var(--pietra)}
 #v-orario{--area:var(--acqua)}
@@ -271,6 +280,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 22px 90px}
 .riga.t-civica{border-left-color:var(--prugna)}
 .riga.t-approfondimento{border-left-color:var(--acqua)}
 .riga.t-personale{border-left-color:var(--viola)}
+.riga.t-fsl{border-left-color:var(--terra)}
 .riga.chiusa{opacity:.55}
 .riga.chiusa .titolo{text-decoration:line-through;text-decoration-color:var(--faint)}
 
@@ -351,6 +361,11 @@ main{max-width:1180px;margin:0 auto;padding:22px 22px 90px}
 .tag-tipo.t-civica{background:var(--prugna-soft);color:var(--prugna)}
 .tag-tipo.t-approfondimento{background:var(--acqua-soft);color:var(--acqua)}
 .tag-tipo.t-personale{background:var(--viola-soft);color:var(--viola)}
+.tag-tipo.t-fsl{background:var(--terra-soft);color:var(--terra)}
+.fsl-persone{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}
+.fsl-persone b{font-weight:600;margin-right:4px}
+.da-definire{color:var(--faint);font-style:italic}
+.serie-elenco{margin:4px 0 0 18px;padding:0;font-size:13px;columns:2;column-gap:24px}
 .tag-ore-civica{border:1px solid var(--prugna);color:var(--prugna);font-weight:600}
 .tag-stato{border:1px solid var(--line);color:var(--muted)}
 .tag-stato.aperto{border-color:var(--accent);color:var(--accent)}
@@ -1043,6 +1058,7 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
     <button class="tab" role="tab" data-vista="elenco" aria-selected="false">Elenco completo <span class="n" id="n-elenco">0</span></button>
     <button class="tab" role="tab" data-vista="civica" aria-selected="false">Ed. civica</button>
     <button class="tab" role="tab" data-vista="approf" aria-selected="false">Chimico-ambientale</button>
+    <button class="tab" role="tab" data-vista="fsl" aria-selected="false">FSL</button>
     <button class="tab" role="tab" data-vista="orario" aria-selected="false">Orario</button>
     <button class="tab" role="tab" data-vista="documenti" aria-selected="false">Documenti</button>
     <button class="tab" role="tab" data-vista="promemoria" aria-selected="false">Promemoria</button>
@@ -1059,6 +1075,7 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
   <section class="view" id="v-elenco" hidden></section>
   <section class="view" id="v-civica" hidden></section>
   <section class="view" id="v-approf" hidden></section>
+  <section class="view" id="v-fsl" hidden></section>
   <section class="view" id="v-orario" hidden></section>
   <section class="view" id="v-documenti" hidden></section>
   <section class="view" id="v-promemoria" hidden></section>
@@ -1079,6 +1096,7 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
   <button class="voce-menu" type="button" data-vista-menu="elenco">Elenco completo</button>
   <button class="voce-menu" type="button" data-vista-menu="civica">Educazione civica</button>
   <button class="voce-menu" type="button" data-vista-menu="approf">Sezione chimico-ambientale</button>
+  <button class="voce-menu" type="button" data-vista-menu="fsl">Formazione Scuola-Lavoro</button>
   <button class="voce-menu" type="button" data-vista-menu="orario">Orario</button>
   <button class="voce-menu" type="button" data-vista-menu="documenti">Documenti</button>
   <button class="voce-menu" type="button" data-vista-menu="promemoria">Promemoria</button>
@@ -1268,6 +1286,95 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
       <button class="btn btn-danger btn-sm" type="button" id="btn-att-elimina" hidden>Elimina</button>
       <button class="btn" type="button" id="btn-att-annulla">Annulla</button>
       <button class="btn btn-primary" type="submit">Salva</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-fsl">
+  <form method="dialog" id="form-fsl" novalidate>
+    <div class="dlg-testa">
+      <h2 id="dlg-fsl-titolo">Nuovo incontro · FSL</h2>
+    </div>
+    <div class="dlg-corpo">
+      <div class="campo largo">
+        <label for="f-fsl-percorso">Percorso</label>
+        <input id="f-fsl-percorso" type="text" list="fsl-percorsi" placeholder="Es. il nome della disciplina" autocomplete="off">
+        <datalist id="fsl-percorsi"></datalist>
+      </div>
+      <div class="campo">
+        <label for="f-fsl-data">Data</label>
+        <input id="f-fsl-data" type="date">
+      </div>
+      <div class="campo">
+        <label for="f-fsl-stato">Stato</label>
+        <select id="f-fsl-stato"></select>
+      </div>
+      <div class="campo">
+        <label for="f-fsl-inizio">Inizio</label>
+        <input id="f-fsl-inizio" type="text" inputmode="numeric" class="campo-ora" placeholder="hh:mm" maxlength="5" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="f-fsl-fine">Fine</label>
+        <input id="f-fsl-fine" type="text" inputmode="numeric" class="campo-ora" placeholder="hh:mm" maxlength="5" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="f-fsl-esperto">Esperto</label>
+        <input id="f-fsl-esperto" type="text" placeholder="Chi tiene la lezione" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="f-fsl-tutor">Tutor</label>
+        <input id="f-fsl-tutor" type="text" placeholder="Il tutor dell'incontro" autocomplete="off">
+      </div>
+      <div class="campo largo">
+        <label for="f-fsl-argomento">Argomento</label>
+        <input id="f-fsl-argomento" type="text" placeholder="L'argomento trattato" autocomplete="off">
+      </div>
+      <div class="campo largo">
+        <label for="f-fsl-luogo">Luogo</label>
+        <input id="f-fsl-luogo" type="text" placeholder="Facoltativo: aula, laboratorio, sede" autocomplete="off">
+      </div>
+      <div class="campo largo">
+        <label for="f-fsl-note">Note</label>
+        <textarea id="f-fsl-note"></textarea>
+      </div>
+      <p class="campo largo avviso" id="fsl-errore" role="alert" hidden></p>
+    </div>
+    <div class="dlg-piede">
+      <button class="btn btn-danger btn-sm" type="button" id="btn-fsl-elimina" hidden>Elimina</button>
+      <button class="btn" type="button" id="btn-fsl-annulla">Annulla</button>
+      <button class="btn btn-primary" type="submit">Salva</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-fsl-serie">
+  <form method="dialog" id="form-fsl-serie" novalidate>
+    <div class="dlg-testa">
+      <h2>Più date insieme · FSL</h2>
+    </div>
+    <div class="dlg-corpo">
+      <div class="campo largo">
+        <label for="f-serie-percorso">Percorso</label>
+        <input id="f-serie-percorso" type="text" list="fsl-percorsi" placeholder="Es. il nome della disciplina" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="f-serie-inizio">Inizio, per tutte le date</label>
+        <input id="f-serie-inizio" type="text" inputmode="numeric" class="campo-ora" placeholder="hh:mm" maxlength="5" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="f-serie-fine">Fine, per tutte le date</label>
+        <input id="f-serie-fine" type="text" inputmode="numeric" class="campo-ora" placeholder="hh:mm" maxlength="5" autocomplete="off">
+      </div>
+      <div class="campo largo">
+        <label for="f-serie-testo">Le date, una per riga; il nome scritto dopo la data diventa l'esperto</label>
+        <textarea id="f-serie-testo" rows="8" placeholder="Martedì 19 gennaio 2027 Cognome&#10;Martedì 26 gennaio 2027&#10;02/03/2027 Cognome"></textarea>
+      </div>
+      <div class="campo largo" id="serie-anteprima"></div>
+      <p class="campo largo avviso" id="serie-errore" role="alert" hidden></p>
+    </div>
+    <div class="dlg-piede">
+      <button class="btn" type="button" id="btn-serie-annulla">Annulla</button>
+      <button class="btn btn-primary" type="submit">Inserisci</button>
     </div>
   </form>
 </dialog>
@@ -1744,6 +1851,8 @@ var TIPI = {
   /* le cose private, fuori dalla scuola: una visita, una commissione, una
      scadenza di casa. Hanno ora di inizio e di fine vere e un luogo, e
      restano fuori da tutto ciò che è scolastico (personale.js) */
+  /* gli incontri di Formazione Scuola-Lavoro, con esperto, tutor e argomento (fsl.js) */
+  fsl:{label:"Formazione Scuola-Lavoro", breve:"FSL", stati:["programmato","svolto","rinviato","annullato"], chiusi:["svolto","annullato"], dataObbl:true},
   personale:{label:"Personale", breve:"Personale", stati:["da fare","fatto","annullato"], chiusi:["fatto","annullato"], dataObbl:false}
 };
 var TIPO_PERSONALE = "personale";
@@ -2881,11 +2990,12 @@ function riga(v, opz){
   h+='</div>';
   if(v.alunni) h+='<div class="alunni"><b>Convocati</b>'+esc(v.alunni)+'</div>';
   if(personale(v) && v.luogo) h+=luogoPersonale(v);
+  if(fsl(v)) h+=righeFsl(v);
   if(v.dettagli) h+= opz.contraiOdg ? dettagliConOdg(v) : '<div class="dettagli">'+esc(v.dettagli)+'</div>';
   h+='</div><div class="azioni">';
   if(verbaleAmmesso(v)) h+='<button class="btn btn-sm btn-verbale" data-azione="verbale" type="button" title="Scarica il verbale già intestato con data, ora e ordine del giorno">Verbale precompilato</button>';
   if(!chiusa(v) && v.tipo!=="calendario") h+='<button class="btn btn-sm" data-azione="avanza" type="button">'+esc(prossimoStatoLabel(v))+'</button>';
-  if(personale(v) && v.data && !chiusa(v)) h+='<button class="btn btn-sm" data-azione="calendario-ics" type="button" title="Scarica il file da aprire con il calendario del telefono o del computer, che avvisa un\'ora prima">Al calendario</button>';
+  if((personale(v) || fsl(v)) && v.data && !chiusa(v)) h+='<button class="btn btn-sm" data-azione="calendario-ics" type="button" title="Scarica il file da aprire con il calendario del telefono o del computer, che avvisa un\'ora prima">Al calendario</button>';
   h+='<button class="btn btn-sm btn-ghost" data-azione="modifica" type="button">Modifica</button>';
   h+='</div></div>';
   return h;
@@ -2905,6 +3015,7 @@ function prossimoStatoLabel(v){
   var succ=t.stati[i+1]||t.stati[t.stati.length-1];
   if(v.tipo==="argomento") return succ==="in corso"?"Inizia":"Segna svolto";
   if(v.tipo==="impegno" || personale(v)) return "Fatto";
+  if(fsl(v)) return "Svolto";
   if(v.tipo==="compito") return succ==="svolto"?"Svolto":(succ==="da correggere"?"Da correggere":"Corretto");
   return "Svolta";
 }
@@ -2913,6 +3024,7 @@ function avanzaStato(v){
   var i=t.stati.indexOf(v.stato);
   var succ=t.stati[i+1];
   if(v.tipo==="impegno" || personale(v)) succ="fatto";
+  if(fsl(v)) succ="svolto";
   if(!succ) succ=t.chiusi[0];
   v.stato=succ;
   v.aggiornato=Date.now();
@@ -3586,6 +3698,7 @@ function disegna(){
   else if(stato.vista==="documenti") disegnaDocumenti();
   else if(stato.vista==="promemoria") disegnaPromemoria();
   else if(stato.vista==="cartella") disegnaCartella();
+  else if(stato.vista==="fsl") disegnaFsl();
   else if(registroDiVista(stato.vista)) disegnaRegistro(registroDiVista(stato.vista));
   else disegnaImpostazioni();
 }
@@ -3651,6 +3764,7 @@ function apriNuova(tipo, classe){
 }
 function apriVoce(v){
   if(v && registroDiTipo(v.tipo)){ apriAttivita(registroDiTipo(v.tipo), v); return; }
+  if(v && fsl(v)){ apriFsl(v); return; }
   stato.modifica = v ? v.id : null;
   document.getElementById("dlg-titolo").textContent = v ? "Modifica voce" : "Nuova voce";
   document.getElementById("btn-elimina").hidden = !v;
@@ -11412,6 +11526,396 @@ function scaricaIcs(v){
   return ok;
 }
 
+/* ===== fsl.js ===================================================== */
+/* ============================================================
+   FORMAZIONE SCUOLA-LAVORO (FSL)
+   Gli incontri dei percorsi di Formazione Scuola-Lavoro che il
+   docente segue. Ogni incontro è una voce come le altre, del tipo
+   «fsl», e si salva, si sincronizza e si fonde con le stesse regole
+   (archivio.js): lo stato e le eliminazioni decisi dal docente
+   restano tali.
+
+   Alla voce si aggiungono:
+     percorso     il nome del percorso, per esempio la disciplina
+     inizio, fine l'orario, «14:30» e «16:30»
+     esperto      chi tiene la lezione
+     tutor        il tutor dell'incontro
+     argomento    l'argomento trattato
+     luogo        dove si svolge, facoltativo
+   Le note stanno nei dettagli; il titolo si ricompone da percorso e
+   argomento a ogni salvataggio, così l'incontro si legge bene anche
+   nei Prossimi giorni e nell'Elenco completo.
+
+   Le date di un calendario si inseriscono anche tutte insieme: si
+   incolla l'elenco, una data per riga, e quello che segue la data
+   sulla stessa riga diventa il nome dell'esperto. Una data già
+   presente nello stesso percorso non si duplica: se ne completa
+   soltanto l'esperto, quando mancava.
+   ============================================================ */
+
+var TIPO_FSL = "fsl";
+function fsl(v){ return !!v && v.tipo === TIPO_FSL; }
+
+var MESI_INTERI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio",
+                   "agosto","settembre","ottobre","novembre","dicembre"];
+
+/* il titolo dell'incontro, ricomposto da percorso e argomento */
+function titoloFsl(v){
+  var t = "FSL" + (v.percorso ? " " + v.percorso : "");
+  return v.argomento ? t + ": " + v.argomento : t;
+}
+
+/* gli incontri, in ordine di data e di orario */
+function incontriFsl(){
+  return elencoVoci().filter(fsl).sort(function(a, b){
+    var da = a.data || "9999-99-99", db = b.data || "9999-99-99";
+    if(da !== db) return da < db ? -1 : 1;
+    return (a.inizio || "~") < (b.inizio || "~") ? -1 : 1;
+  });
+}
+/* i percorsi già scritti, nell'ordine in cui compaiono */
+function percorsiFsl(){
+  var visti = {}, out = [];
+  incontriFsl().forEach(function(v){
+    var p = String(v.percorso || "").trim(), k = p.toLowerCase();
+    if(p && !visti[k]){ visti[k] = true; out.push(p); }
+  });
+  return out;
+}
+function stessoPercorso(a, b){
+  return String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+}
+/* l'orario dell'ultimo incontro del percorso: lo propone per il successivo */
+function orarioAbituale(percorso){
+  var l = incontriFsl().filter(function(v){ return stessoPercorso(v.percorso, percorso) && v.inizio && v.fine; });
+  var u = l[l.length - 1];
+  return u ? {inizio: u.inizio, fine: u.fine} : {inizio: "", fine: ""};
+}
+/* il testo delle persone e dell'argomento, per la riga e per il calendario */
+function personeFsl(v){
+  var r = [];
+  r.push("Esperto: " + (v.esperto || "da definire"));
+  r.push("Tutor: " + (v.tutor || "da definire"));
+  return r;
+}
+function descrizioneFsl(v){
+  var r = personeFsl(v);
+  if(v.argomento) r.push("Argomento: " + v.argomento);
+  if(v.dettagli) r.push(v.dettagli);
+  return r.join("\n");
+}
+/* la riga delle persone, nelle viste: chi manca resta «da definire» */
+function righeFsl(v){
+  var h = '<div class="fsl-persone">';
+  h += '<span><b>Esperto</b> ' + (v.esperto ? esc(v.esperto) : '<i class="da-definire">da definire</i>') + '</span>';
+  h += '<span><b>Tutor</b> ' + (v.tutor ? esc(v.tutor) : '<i class="da-definire">da definire</i>') + '</span>';
+  h += '</div>';
+  return h;
+}
+function scaricaIcsFsl(v){
+  return scaricaIcs(Object.assign({}, v, {dettagli: descrizioneFsl(v)}));
+}
+
+/* ============ la vista della sezione ============ */
+function rigaFsl(v){
+  var h = '<div class="riga t-fsl' + (chiusa(v) ? " chiusa" : "") + (annullata(v) ? " annullata" : "") + '" data-id="' + esc(v.id) + '">';
+  h += boxData(v);
+  h += '<div class="corpo"><div class="titolo">' +
+       (v.argomento ? esc(v.argomento) : '<span class="da-definire">Argomento da definire</span>') + '</div><div class="meta">';
+  if(orarioTesto(v)) h += '<span class="tag tag-ora">' + esc(orarioTesto(v)) + '</span>';
+  var ore = oreFra(v.inizio, v.fine);
+  if(ore) h += '<span class="tag tag-ore-civica">' + esc(oreTesto(ore)) + '</span>';
+  h += tagStato(v);
+  h += '</div>';
+  h += righeFsl(v);
+  if(v.luogo) h += '<div class="dettagli">' + esc(v.luogo) + '</div>';
+  if(v.dettagli) h += '<div class="dettagli">' + esc(v.dettagli) + '</div>';
+  h += '</div><div class="azioni">';
+  if(!chiusa(v)) h += '<button class="btn btn-sm" data-azione="avanza" type="button">Svolto</button>';
+  if(v.data && !chiusa(v)) h += '<button class="btn btn-sm" data-azione="calendario-ics" type="button" title="Scarica il file da aprire con il calendario del telefono o del computer, che avvisa un&#39;ora prima">Al calendario</button>';
+  h += '<button class="btn btn-sm btn-ghost" data-azione="modifica" type="button">Modifica</button>';
+  h += '</div></div>';
+  return h;
+}
+
+function disegnaFsl(){
+  var el = document.getElementById("v-fsl");
+  var tutti = incontriFsl();
+  var h = testaVista("Formazione Scuola-Lavoro",
+    "Gli incontri dei percorsi che segui: data, orario, esperto, tutor e argomento. " +
+    "Ogni incontro si cambia o si elimina con «Modifica»; le date di un calendario si inseriscono anche tutte insieme.", "");
+  h += '<div class="registro"><div class="registro-elenco">';
+  if(!tutti.length){
+    h += '<div class="vuoto"><h2>Nessun incontro registrato</h2>' +
+         '<p>Inserisci le date del calendario con «Più date insieme», oppure un incontro alla volta con «Nuovo incontro», qui accanto.</p></div>';
+  }
+  var gruppi = {}, ordine = [];
+  tutti.forEach(function(v){
+    var p = String(v.percorso || "").trim() || "Senza percorso", k = p.toLowerCase();
+    if(!gruppi[k]){ gruppi[k] = {nome: p, voci: []}; ordine.push(k); }
+    gruppi[k].voci.push(v);
+  });
+  ordine.forEach(function(k){
+    var g = gruppi[k], valide = g.voci.filter(function(v){ return !annullata(v); });
+    var svolte = 0, programmate = 0;
+    valide.forEach(function(v){
+      var o = oreFra(v.inizio, v.fine);
+      if(chiusa(v)) svolte += o; else programmate += o;
+    });
+    var conta = valide.length + (valide.length === 1 ? " incontro" : " incontri") +
+                " · svolte " + oreTesto(svolte) + (programmate ? " · programmate " + oreTesto(programmate) : "");
+    h += '<section class="gruppo" data-percorso="' + esc(g.nome) + '"><div class="gruppo-testa"><h2>' + esc(g.nome) + '</h2>' +
+         '<span class="conta bilancio">' + unitaUnite(esc(conta)) + '</span></div>' +
+         g.voci.map(rigaFsl).join("") + '</section>';
+  });
+  h += '</div><aside class="registro-comandi" aria-label="Comandi della sezione">' +
+       '<button class="btn btn-primary" type="button" data-cmd="fsl-nuovo">+ Nuovo incontro</button>' +
+       '<button class="btn" type="button" data-cmd="fsl-serie">Più date insieme</button>' +
+       '</aside></div>';
+  el.innerHTML = h;
+}
+
+/* ============ la finestra dell'incontro ============ */
+var dlgFsl = document.getElementById("dlg-fsl");
+
+function opzioniPercorsi(){
+  document.getElementById("fsl-percorsi").innerHTML = percorsiFsl().map(function(p){
+    return '<option value="' + esc(p) + '"></option>';
+  }).join("");
+}
+
+function apriFsl(v){
+  stato.modificaFsl = {id: v ? v.id : null};
+  document.getElementById("dlg-fsl-titolo").textContent = v ? "Modifica incontro · FSL" : "Nuovo incontro · FSL";
+  document.getElementById("btn-fsl-elimina").hidden = !v;
+  document.getElementById("fsl-errore").hidden = true;
+  opzioniPercorsi();
+  var percorsi = percorsiFsl();
+  var percorso = v ? (v.percorso || "") : (percorsi[percorsi.length - 1] || "");
+  var abituale = orarioAbituale(percorso);
+  document.getElementById("f-fsl-percorso").value = percorso;
+  document.getElementById("f-fsl-data").value = v ? (v.data || "") : "";
+  document.getElementById("f-fsl-inizio").value = v ? (v.inizio || "") : abituale.inizio;
+  document.getElementById("f-fsl-fine").value = v ? (v.fine || "") : abituale.fine;
+  document.getElementById("f-fsl-esperto").value = v ? (v.esperto || "") : "";
+  document.getElementById("f-fsl-tutor").value = v ? (v.tutor || "") : "";
+  document.getElementById("f-fsl-argomento").value = v ? (v.argomento || "") : "";
+  document.getElementById("f-fsl-luogo").value = v ? (v.luogo || "") : "";
+  document.getElementById("f-fsl-note").value = v ? (v.dettagli || "") : "";
+  var st = v ? v.stato : TIPI.fsl.stati[0];
+  document.getElementById("f-fsl-stato").innerHTML = TIPI.fsl.stati.map(function(s){
+    return '<option' + (s === st ? " selected" : "") + '>' + esc(s) + '</option>';
+  }).join("");
+  dlgFsl.showModal();
+  document.getElementById(percorso ? "f-fsl-data" : "f-fsl-percorso").focus();
+}
+
+function erroreFsl(id, t){
+  var e = document.getElementById(id);
+  e.textContent = t;
+  e.hidden = false;
+  return false;
+}
+
+/* l'orario dei due campi: normalizzato, oppure un errore da mostrare */
+function orarioDaCampi(idInizio, idFine){
+  var ci = document.getElementById(idInizio).value, cf = document.getElementById(idFine).value;
+  var inizio = oraNormale(ci), fine = oraNormale(cf);
+  if(inizio === null || fine === null) return {errore: "Un orario non esiste: scrivilo da 0:00 a 23:59, per esempio 14:30."};
+  if(!inizio || !fine) return {errore: "Scrivi l'orario di inizio e di fine, per esempio 14:30 e 16:30."};
+  if(!oreFra(inizio, fine)) return {errore: "L'orario di fine viene prima di quello di inizio."};
+  return {inizio: inizio, fine: fine};
+}
+
+function salvaFsl(){
+  var q = stato.modificaFsl;
+  if(!q) return false;
+  var percorso = document.getElementById("f-fsl-percorso").value.replace(/\s+/g, " ").trim();
+  var data = document.getElementById("f-fsl-data").value;
+  if(!percorso) return erroreFsl("fsl-errore", "Scrivi il percorso, per esempio il nome della disciplina.");
+  if(!data) return erroreFsl("fsl-errore", "Scrivi la data dell'incontro.");
+  var o = orarioDaCampi("f-fsl-inizio", "f-fsl-fine");
+  if(o.errore) return erroreFsl("fsl-errore", o.errore);
+
+  var vecchia = q.id && stato.voci[q.id];
+  var v = vecchia ? Object.assign({}, vecchia) : {id: nuovoId(), creato: Date.now()};
+  v.tipo = TIPO_FSL;
+  v.percorso = percorso;
+  v.data = data;
+  v.inizio = o.inizio;
+  v.fine = o.fine;
+  v.durata = oreFra(o.inizio, o.fine);
+  v.esperto = document.getElementById("f-fsl-esperto").value.replace(/\s+/g, " ").trim();
+  v.tutor = document.getElementById("f-fsl-tutor").value.replace(/\s+/g, " ").trim();
+  v.argomento = document.getElementById("f-fsl-argomento").value.replace(/\s+/g, " ").trim();
+  v.luogo = document.getElementById("f-fsl-luogo").value.trim();
+  v.dettagli = document.getElementById("f-fsl-note").value.trim();
+  v.stato = document.getElementById("f-fsl-stato").value;
+  v.titolo = titoloFsl(v);
+  v.classe = "";
+  v.materia = "";
+  v.ora = "";
+  stato.modificaFsl = null;
+  dlgFsl.close();
+  salvaVoce(v);
+  return true;
+}
+
+document.getElementById("form-fsl").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  salvaFsl();
+});
+document.getElementById("btn-fsl-annulla").addEventListener("click", function(){
+  stato.modificaFsl = null;
+  dlgFsl.close();
+});
+document.getElementById("btn-fsl-elimina").addEventListener("click", function(){
+  var q = stato.modificaFsl;
+  if(q && q.id){ stato.modificaFsl = null; dlgFsl.close(); eliminaVoce(q.id); }
+});
+/* cambiando percorso in un incontro nuovo, si propone l'orario di quel percorso */
+document.getElementById("f-fsl-percorso").addEventListener("change", function(){
+  if(stato.modificaFsl && stato.modificaFsl.id) return;
+  var a = orarioAbituale(this.value);
+  if(a.inizio){
+    document.getElementById("f-fsl-inizio").value = a.inizio;
+    document.getElementById("f-fsl-fine").value = a.fine;
+  }
+});
+
+/* ============ più date insieme ============ */
+var dlgFslSerie = document.getElementById("dlg-fsl-serie");
+
+/* L'anno di una data scritta senza anno: quello dell'anno scolastico in
+   corso, da settembre a dicembre il primo, da gennaio ad agosto il secondo. */
+function annoFslPerMese(mese){
+  var a = Number(String(annoScolastico()).slice(0, 4)) || new Date().getFullYear();
+  return mese >= 9 ? a : a + 1;
+}
+function isoDi(a, m, g){
+  var d = new Date(a, m - 1, g);
+  if(d.getFullYear() !== a || d.getMonth() !== m - 1 || d.getDate() !== g) return "";
+  return a + "-" + String(m).padStart(2, "0") + "-" + String(g).padStart(2, "0");
+}
+/* il resto della riga dopo la data: il nome dell'esperto, senza i segni di contorno */
+function pulisciResto(s){
+  return String(s || "").replace(/^[\s,;:.\-–—()]+|[\s,;:.\-–—()]+$/g, "").replace(/\s+/g, " ");
+}
+
+/* Le righe incollate: «19 gennaio 2027 Nome», «Martedì 19 gennaio»,
+   «19/01/2027 Nome», con o senza il numero d'ordine davanti. Un anno
+   scritto vale anche per le righe seguenti che non lo scrivono; la
+   prima riga senza anno prende quello dell'anno scolastico in corso. */
+function leggiSerieFsl(testo){
+  var out = [], scartate = [], ultima = null;
+  var reMese = new RegExp("(\\d{1,2})\\s*[°º]?\\s+(" + MESI_INTERI.join("|") + ")\\b\\s*(\\d{4})?(.*)$", "i");
+  String(testo || "").split(/\r?\n/).forEach(function(riga){
+    var r = riga.trim();
+    if(!r) return;
+    var g, m, a, resto, x;
+    if((x = r.match(reMese))){
+      g = Number(x[1]); m = MESI_INTERI.indexOf(x[2].toLowerCase()) + 1; a = x[3] ? Number(x[3]) : 0; resto = x[4];
+    }else if((x = r.match(/(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?(.*)$/))){
+      g = Number(x[1]); m = Number(x[2]); a = x[3] ? Number(x[3]) : 0; resto = x[4];
+      if(a && a < 100) a += 2000;
+    }else{
+      scartate.push(r);
+      return;
+    }
+    /* senza anno: quello della riga prima, o il seguente se il mese torna indietro */
+    if(!a) a = ultima ? ultima.a + (m < ultima.m ? 1 : 0) : annoFslPerMese(m);
+    var iso = isoDi(a, m, g);
+    if(!iso){ scartate.push(r); return; }
+    ultima = {a: a, m: m};
+    out.push({data: iso, esperto: pulisciResto(resto)});
+  });
+  return {date: out, scartate: scartate};
+}
+
+function anteprimaSerie(){
+  var l = leggiSerieFsl(document.getElementById("f-serie-testo").value);
+  var box = document.getElementById("serie-anteprima");
+  if(!l.date.length && !l.scartate.length){ box.innerHTML = '<p class="aiuto">Le date riconosciute compaiono qui.</p>'; return l; }
+  var h = '<p class="aiuto">' + l.date.length + (l.date.length === 1 ? " data riconosciuta" : " date riconosciute") + '</p><ol class="serie-elenco">';
+  h += l.date.map(function(d){
+    var dt = dataDa(d.data);
+    return '<li>' + esc(GIORNI[dt.getDay()] + " " + dt.getDate() + " " + MESI_INTERI[dt.getMonth()] + " " + dt.getFullYear()) +
+           (d.esperto ? ' · <b>' + esc(d.esperto) + '</b>' : '') + '</li>';
+  }).join("");
+  h += '</ol>';
+  if(l.scartate.length) h += '<p class="aiuto">Righe senza una data riconoscibile, tralasciate: ' + esc(l.scartate.join(" | ")) + '</p>';
+  box.innerHTML = h;
+  return l;
+}
+
+function apriSerieFsl(){
+  document.getElementById("serie-errore").hidden = true;
+  opzioniPercorsi();
+  var percorsi = percorsiFsl(), percorso = percorsi[percorsi.length - 1] || "";
+  var a = orarioAbituale(percorso);
+  document.getElementById("f-serie-percorso").value = percorso;
+  document.getElementById("f-serie-inizio").value = a.inizio;
+  document.getElementById("f-serie-fine").value = a.fine;
+  document.getElementById("f-serie-testo").value = "";
+  anteprimaSerie();
+  dlgFslSerie.showModal();
+  document.getElementById(percorso ? "f-serie-testo" : "f-serie-percorso").focus();
+}
+
+function salvaSerieFsl(){
+  var percorso = document.getElementById("f-serie-percorso").value.replace(/\s+/g, " ").trim();
+  if(!percorso) return erroreFsl("serie-errore", "Scrivi il percorso, per esempio il nome della disciplina.");
+  var o = orarioDaCampi("f-serie-inizio", "f-serie-fine");
+  if(o.errore) return erroreFsl("serie-errore", o.errore);
+  var l = leggiSerieFsl(document.getElementById("f-serie-testo").value);
+  if(!l.date.length) return erroreFsl("serie-errore", "Non c'è nessuna data riconoscibile: scrivine una per riga, per esempio «19 gennaio 2027».");
+
+  var esistenti = incontriFsl().filter(function(v){ return stessoPercorso(v.percorso, percorso); });
+  var nuovi = 0, completati = 0, uguali = 0, adesso = Date.now();
+  l.date.forEach(function(d, i){
+    var gia = esistenti.filter(function(v){ return v.data === d.data; })[0];
+    if(gia){
+      if(d.esperto && !gia.esperto){
+        var c = Object.assign({}, gia, {esperto: d.esperto});
+        c.titolo = titoloFsl(c);
+        stato.voci[c.id] = c; c.aggiornato = c.mano = adesso; completati++;
+      }else uguali++;
+      return;
+    }
+    var v = {id: nuovoId() + i, creato: adesso, aggiornato: adesso, mano: adesso, tipo: TIPO_FSL, percorso: percorso,
+             data: d.data, inizio: o.inizio, fine: o.fine, durata: oreFra(o.inizio, o.fine),
+             esperto: d.esperto, tutor: "", argomento: "", luogo: "", dettagli: "",
+             stato: TIPI.fsl.stati[0], classe: "", materia: "", ora: ""};
+    v.titolo = titoloFsl(v);
+    stato.voci[v.id] = v;
+    if(stato.cancellate) delete stato.cancellate[v.id];
+    esistenti.push(v);
+    nuovi++;
+  });
+  dlgFslSerie.close();
+  scriviLocale();
+  disegna();
+  var frase = nuovi + (nuovi === 1 ? " incontro inserito" : " incontri inseriti");
+  if(completati) frase += ", " + completati + " completati con l'esperto";
+  if(uguali) frase += ", " + uguali + (uguali === 1 ? " era già presente" : " erano già presenti");
+  notaFlash(frase + ".");
+  return true;
+}
+
+document.getElementById("form-fsl-serie").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  salvaSerieFsl();
+});
+document.getElementById("btn-serie-annulla").addEventListener("click", function(){ dlgFslSerie.close(); });
+document.getElementById("f-serie-testo").addEventListener("input", anteprimaSerie);
+document.getElementById("f-serie-percorso").addEventListener("change", function(){
+  var a = orarioAbituale(this.value);
+  if(a.inizio){
+    document.getElementById("f-serie-inizio").value = a.inizio;
+    document.getElementById("f-serie-fine").value = a.fine;
+  }
+});
+
 /* ===== cartella.js ================================================ */
 /* ============================================================
    LA CARTELLA COLLEGATA
@@ -12531,6 +13035,8 @@ document.addEventListener("click", function(ev){
       STATO_IMPORT.mostraIntera = !STATO_IMPORT.mostraIntera;
       disegna();
     }
+    else if(c==="fsl-nuovo") apriFsl(null);
+    else if(c==="fsl-serie") apriSerieFsl();
     else if(c==="att-nuova") apriAttivita(registroDiVista(cmd.dataset.registro), null);
     else if(c==="att-resoconto") stampaResoconto(registroDiVista(cmd.dataset.registro), cmd.dataset.anno || "");
     else if(c==="esporta-pdf") esportaPdf();
@@ -12669,7 +13175,7 @@ document.addEventListener("click", function(ev){
     if(!v) return;
     var azione=az.dataset.azione;
     if(azione==="verbale"){ if(verbaleAmmesso(v)) generaVerbale(v); return; }
-    if(azione==="calendario-ics"){ if(personale(v)) scaricaIcs(v); return; }
+    if(azione==="calendario-ics"){ if(personale(v)) scaricaIcs(v); else if(fsl(v)) scaricaIcsFsl(v); return; }
     if(azione==="avanza") avanzaStato(Object.assign({}, v));
     else if(azione==="riallinea"){
       var nv=Object.assign({}, v);
@@ -12851,9 +13357,10 @@ document.getElementById("btn-tema").addEventListener("click", function(){
 document.addEventListener("keydown", function(ev){
   if(ev.key==="n" && !ev.metaKey && !ev.ctrlKey && !ev.altKey){
     var t=ev.target.tagName;
-    if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||dlg.open||dlgAtt.open) return;
+    if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||dlg.open||dlgAtt.open||dlgFsl.open||dlgFslSerie.open) return;
     ev.preventDefault();
-    if(registroDiVista(stato.vista)) apriAttivita(registroDiVista(stato.vista), null);
+    if(stato.vista==="fsl") apriFsl(null);
+    else if(registroDiVista(stato.vista)) apriAttivita(registroDiVista(stato.vista), null);
     else apriVoce(null);
   }
 });
