@@ -154,7 +154,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .tab{
   appearance:none;background:none;border:0;border-bottom:2px solid transparent;
-  padding:11px 11px 9px;cursor:pointer;color:var(--muted);
+  padding:11px 13px 9px;cursor:pointer;color:var(--muted);
   font-size:14px;font-weight:600;white-space:nowrap;
 }
 .tab:hover{color:var(--ink)}
@@ -173,6 +173,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .voce-menu[data-vista-menu="orario"]{--area:var(--acqua)}
 .voce-menu[data-vista-menu="documenti"]{--area:var(--bosco)}
 .voce-menu[data-vista-menu="impostazioni"]{--area:var(--prugna)}
+.tab-altro{--area:var(--prugna);margin-left:auto}
+.tab-altro span{margin-left:4px}
+/* il tema si cambia dal menu «Altro»: nella barra in alto resta poco */
+#btn-tema{display:none}
+.cassetto-gruppo{padding:12px 16px 4px;margin-top:6px;border-top:1px solid var(--line-soft);
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
 .tab[data-vista="promemoria"]{--area:var(--ocra)}
 .voce-menu[data-vista-menu="promemoria"]{--area:var(--ocra)}
 .tab[data-vista="fsl"]{--area:var(--terra)}
@@ -365,6 +371,12 @@ main{max-width:1180px;margin:0 auto;padding:22px 22px 90px}
 .fsl-persone{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;margin-top:4px}
 .fsl-persone b{font-weight:600;margin-right:4px}
 .da-definire{color:var(--faint);font-style:italic}
+.scegli-fsl{display:inline-flex;align-items:center;margin-right:8px;vertical-align:middle;cursor:pointer}
+.scegli-fsl input{width:18px;height:18px;margin:0;accent-color:var(--terra);cursor:pointer}
+.riga.t-fsl.scelta{background:var(--terra-soft)}
+.comandi-gruppo{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft)}
+.comandi-gruppo .conta-scelti{margin:0;text-align:center}
+.comandi-gruppo .btn[disabled]{opacity:.45;cursor:default}
 .serie-elenco{margin:4px 0 0 18px;padding:0;font-size:13px;columns:2;column-gap:24px}
 .tag-ore-civica{border:1px solid var(--prugna);color:var(--prugna);font-weight:600}
 .tag-stato{border:1px solid var(--line);color:var(--muted)}
@@ -1061,9 +1073,8 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
     <button class="tab" role="tab" data-vista="fsl" aria-selected="false">FSL</button>
     <button class="tab" role="tab" data-vista="orario" aria-selected="false">Orario</button>
     <button class="tab" role="tab" data-vista="documenti" aria-selected="false">Documenti</button>
-    <button class="tab" role="tab" data-vista="promemoria" aria-selected="false">Promemoria</button>
-    <button class="tab" role="tab" data-vista="cartella" aria-selected="false">Cartella</button>
-    <button class="tab" role="tab" data-vista="impostazioni" aria-selected="false">Impostazioni</button>
+    <button class="tab tab-altro" id="btn-altro" type="button" aria-haspopup="true" aria-expanded="false" aria-selected="false"
+            title="Promemoria, Cartella, Impostazioni e tema">Altro <span aria-hidden="true">☰</span></button>
   </nav>
 </header>
 
@@ -1099,6 +1110,7 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
   <button class="voce-menu" type="button" data-vista-menu="fsl">Formazione Scuola-Lavoro</button>
   <button class="voce-menu" type="button" data-vista-menu="orario">Orario</button>
   <button class="voce-menu" type="button" data-vista-menu="documenti">Documenti</button>
+  <div class="cassetto-gruppo">Altro</div>
   <button class="voce-menu" type="button" data-vista-menu="promemoria">Promemoria</button>
   <button class="voce-menu" type="button" data-vista-menu="cartella">Cartella</button>
   <button class="voce-menu" type="button" data-vista-menu="impostazioni">Impostazioni</button>
@@ -1375,6 +1387,55 @@ label.campo input,label.campo textarea{font-family:"Source Sans 3","Segoe UI",sy
     <div class="dlg-piede">
       <button class="btn" type="button" id="btn-serie-annulla">Annulla</button>
       <button class="btn btn-primary" type="submit">Inserisci</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-fsl-gruppo">
+  <form method="dialog" id="form-fsl-gruppo" novalidate>
+    <div class="dlg-testa">
+      <h2 id="dlg-fsl-gruppo-titolo">Modifica incontri · FSL</h2>
+    </div>
+    <div class="dlg-corpo">
+      <p class="campo largo aiuto" id="gruppo-date"></p>
+      <p class="campo largo aiuto solo-modifica">Si cambiano soltanto i campi che scrivi: quelli lasciati vuoti restano come sono in ciascun incontro.</p>
+      <div class="campo solo-modifica">
+        <label for="f-gr-inizio">Nuovo inizio</label>
+        <input id="f-gr-inizio" type="text" inputmode="numeric" class="campo-ora" placeholder="hh:mm" maxlength="5" autocomplete="off">
+      </div>
+      <div class="campo solo-modifica">
+        <label for="f-gr-fine">Nuova fine</label>
+        <input id="f-gr-fine" type="text" inputmode="numeric" class="campo-ora" placeholder="hh:mm" maxlength="5" autocomplete="off">
+      </div>
+      <div class="campo solo-modifica">
+        <label for="f-gr-esperto">Esperto</label>
+        <input id="f-gr-esperto" type="text" placeholder="invariato" autocomplete="off">
+      </div>
+      <div class="campo solo-modifica">
+        <label for="f-gr-tutor">Tutor</label>
+        <input id="f-gr-tutor" type="text" placeholder="invariato" autocomplete="off">
+      </div>
+      <div class="campo largo solo-modifica">
+        <label for="f-gr-argomento">Argomento</label>
+        <input id="f-gr-argomento" type="text" placeholder="invariato" autocomplete="off">
+      </div>
+      <div class="campo solo-modifica">
+        <label for="f-gr-luogo">Luogo</label>
+        <input id="f-gr-luogo" type="text" placeholder="invariato" autocomplete="off">
+      </div>
+      <div class="campo solo-modifica">
+        <label for="f-gr-stato">Stato</label>
+        <select id="f-gr-stato"></select>
+      </div>
+      <div class="campo largo">
+        <label for="f-gr-giorni">Sposta le date di quanti giorni</label>
+        <input id="f-gr-giorni" type="text" inputmode="numeric" placeholder="Es. 7 per una settimana dopo, -7 per una prima" autocomplete="off">
+      </div>
+      <p class="campo largo avviso" id="gruppo-errore" role="alert" hidden></p>
+    </div>
+    <div class="dlg-piede">
+      <button class="btn" type="button" id="btn-gruppo-annulla">Annulla</button>
+      <button class="btn btn-primary" type="submit">Applica</button>
     </div>
   </form>
 </dialog>
@@ -3708,12 +3769,16 @@ function aggiornaDatalist(){
 }
 /* con una classe, la vista di una sezione del registro si apre con quella
    classe in vista: è la strada da Monte ore alle attività */
+/* le sezioni che non stanno nella barra in alto ma nel menu «Altro» */
+var VISTE_ALTRO = ["promemoria", "cartella", "impostazioni"];
 function cambiaVista(v, classe){
   stato.vista=v;
   stato.registroClasse=classe||null;
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
     t.setAttribute("aria-selected", t.dataset.vista===v ? "true":"false");
   });
+  /* le sezioni del menu «Altro» accendono la sua scheda */
+  document.getElementById("btn-altro").setAttribute("aria-selected", VISTE_ALTRO.indexOf(v)>=0 ? "true":"false");
   Array.prototype.forEach.call(document.querySelectorAll(".view"), function(s){
     s.hidden = s.id !== "v-"+v;
   });
@@ -11618,9 +11683,12 @@ function scaricaIcsFsl(v){
 
 /* ============ la vista della sezione ============ */
 function rigaFsl(v){
-  var h = '<div class="riga t-fsl' + (chiusa(v) ? " chiusa" : "") + (annullata(v) ? " annullata" : "") + '" data-id="' + esc(v.id) + '">';
+  var scelto = !!SCELTI_FSL[v.id];
+  var h = '<div class="riga t-fsl' + (chiusa(v) ? " chiusa" : "") + (annullata(v) ? " annullata" : "") + (scelto ? " scelta" : "") + '" data-id="' + esc(v.id) + '">';
   h += boxData(v);
   h += '<div class="corpo"><div class="titolo">' +
+       '<label class="scegli-fsl" title="Seleziona per le modifiche di gruppo"><input type="checkbox" data-scegli-fsl="' + esc(v.id) + '"' +
+       (scelto ? " checked" : "") + ' aria-label="Seleziona l&#39;incontro del ' + esc(v.data || "") + '"></label>' +
        (v.argomento ? esc(v.argomento) : '<span class="da-definire">Argomento da definire</span>') + '</div><div class="meta">';
   if(orarioTesto(v)) h += '<span class="tag tag-ora">' + esc(orarioTesto(v)) + '</span>';
   var ore = oreFra(v.inizio, v.fine);
@@ -11671,9 +11739,170 @@ function disegnaFsl(){
   h += '</div><aside class="registro-comandi" aria-label="Comandi della sezione">' +
        '<button class="btn btn-primary" type="button" data-cmd="fsl-nuovo">+ Nuovo incontro</button>' +
        '<button class="btn" type="button" data-cmd="fsl-serie">Più date insieme</button>' +
+       comandiGruppo(tutti) +
        '</aside></div>';
   el.innerHTML = h;
 }
+
+/* ============ le modifiche di gruppo ============
+   Gli incontri spuntati si cambiano tutti insieme: orario, persone,
+   argomento, luogo, stato, uno spostamento di qualche giorno, oppure
+   l'eliminazione. La scelta vale finché la pagina resta aperta: non è
+   un dato dell'incontro, e nell'archivio non finisce. */
+var SCELTI_FSL = {};
+var ELIMINA_FSL_ARMATO = false;
+
+function sceltiFsl(){
+  return incontriFsl().filter(function(v){ return SCELTI_FSL[v.id]; });
+}
+/* toglie dalla scelta gli incontri che non ci sono più */
+function ripulisciScelti(){
+  Object.keys(SCELTI_FSL).forEach(function(id){
+    if(!stato.voci[id] || !fsl(stato.voci[id])) delete SCELTI_FSL[id];
+  });
+}
+function comandiGruppo(tutti){
+  ripulisciScelti();
+  if(!tutti.length) return "";
+  var n = sceltiFsl().length, spento = n ? "" : " disabled";
+  var tuttiScelti = n === tutti.length;
+  var quanti = n === 1 ? "1 selezionato" : n + " selezionati";
+  return '<div class="comandi-gruppo" aria-label="Modifiche di gruppo">' +
+    '<p class="aiuto conta-scelti" aria-live="polite">' + esc(quanti) + '</p>' +
+    '<button class="btn" type="button" data-cmd="fsl-scegli-tutti">' + (tuttiScelti ? "Deseleziona tutti" : "Seleziona tutti") + '</button>' +
+    '<button class="btn" type="button" data-cmd="fsl-gruppo-modifica"' + spento + '>Modifica selezionati</button>' +
+    '<button class="btn" type="button" data-cmd="fsl-gruppo-sposta"' + spento + '>Sposta di…</button>' +
+    '<button class="btn btn-danger" type="button" data-cmd="fsl-gruppo-elimina"' + spento + '>' +
+    (ELIMINA_FSL_ARMATO && n ? "Conferma: elimina " + (n === 1 ? "1 incontro" : n + " incontri") : "Elimina selezionati") + '</button>' +
+    '</div>';
+}
+function ridisegnaFsl(){
+  if(stato.vista === "fsl") disegnaFsl();
+}
+
+document.addEventListener("change", function(ev){
+  var c = ev.target.closest && ev.target.closest("[data-scegli-fsl]");
+  if(!c) return;
+  if(c.checked) SCELTI_FSL[c.dataset.scegliFsl] = true;
+  else delete SCELTI_FSL[c.dataset.scegliFsl];
+  ELIMINA_FSL_ARMATO = false;
+  ridisegnaFsl();
+});
+
+function scegliTuttiFsl(){
+  var tutti = incontriFsl();
+  var tuttiScelti = tutti.length && tutti.every(function(v){ return SCELTI_FSL[v.id]; });
+  SCELTI_FSL = {};
+  if(!tuttiScelti) tutti.forEach(function(v){ SCELTI_FSL[v.id] = true; });
+  ELIMINA_FSL_ARMATO = false;
+  ridisegnaFsl();
+}
+
+/* la prima pressione chiede conferma sul pulsante stesso, la seconda elimina */
+function eliminaSceltiFsl(){
+  var l = sceltiFsl();
+  if(!l.length) return 0;
+  if(!ELIMINA_FSL_ARMATO){
+    ELIMINA_FSL_ARMATO = true;
+    ridisegnaFsl();
+    return 0;
+  }
+  ELIMINA_FSL_ARMATO = false;
+  if(!stato.cancellate) stato.cancellate = {};
+  var adesso = Date.now();
+  l.forEach(function(v){
+    delete stato.voci[v.id];
+    stato.cancellate[v.id] = adesso;
+  });
+  SCELTI_FSL = {};
+  scriviLocale();
+  disegna();
+  notaFlash(l.length === 1 ? "1 incontro eliminato." : l.length + " incontri eliminati.");
+  return l.length;
+}
+
+var dlgFslGruppo = document.getElementById("dlg-fsl-gruppo");
+var INVARIATO = "— invariato —";
+
+function apriGruppoFsl(soloSposta){
+  var l = sceltiFsl();
+  if(!l.length) return;
+  ELIMINA_FSL_ARMATO = false;
+  document.getElementById("dlg-fsl-gruppo-titolo").textContent =
+    (soloSposta ? "Sposta " : "Modifica ") + (l.length === 1 ? "1 incontro" : l.length + " incontri") + " · FSL";
+  document.getElementById("gruppo-errore").hidden = true;
+  ["f-gr-inizio", "f-gr-fine", "f-gr-esperto", "f-gr-tutor", "f-gr-argomento", "f-gr-luogo", "f-gr-giorni"].forEach(function(id){
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("f-gr-stato").innerHTML = '<option value="">' + esc(INVARIATO) + '</option>' +
+    TIPI.fsl.stati.map(function(s){ return '<option>' + esc(s) + '</option>'; }).join("");
+  [].forEach.call(dlgFslGruppo.querySelectorAll(".solo-modifica"), function(e){ e.hidden = !!soloSposta; });
+  document.getElementById("gruppo-date").textContent = l.map(function(v){
+    var d = dataDa(v.data);
+    return d ? GIORNI[d.getDay()] + " " + d.getDate() + " " + MESI[d.getMonth()] : "senza data";
+  }).join(", ");
+  dlgFslGruppo.showModal();
+  document.getElementById(soloSposta ? "f-gr-giorni" : "f-gr-inizio").focus();
+}
+
+/* la data spostata di n giorni, in ISO */
+function spostaIso(iso, n){
+  var d = dataDa(iso);
+  if(!d) return iso;
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function salvaGruppoFsl(){
+  var l = sceltiFsl();
+  if(!l.length){ dlgFslGruppo.close(); return false; }
+  var ci = document.getElementById("f-gr-inizio").value, cf = document.getElementById("f-gr-fine").value;
+  var inizio = oraNormale(ci), fine = oraNormale(cf);
+  if(inizio === null || fine === null) return erroreFsl("gruppo-errore", "Un orario non esiste: scrivilo da 0:00 a 23:59, per esempio 14:30.");
+  var giorniTesto = document.getElementById("f-gr-giorni").value.trim();
+  var giorni = giorniTesto ? Number(giorniTesto) : 0;
+  if(giorniTesto && (!isFinite(giorni) || Math.floor(giorni) !== giorni))
+    return erroreFsl("gruppo-errore", "Lo spostamento è un numero intero di giorni: 7 per una settimana dopo, -7 per una settimana prima.");
+  var campi = {
+    esperto: document.getElementById("f-gr-esperto").value.replace(/\s+/g, " ").trim(),
+    tutor: document.getElementById("f-gr-tutor").value.replace(/\s+/g, " ").trim(),
+    argomento: document.getElementById("f-gr-argomento").value.replace(/\s+/g, " ").trim(),
+    luogo: document.getElementById("f-gr-luogo").value.trim(),
+    stato: document.getElementById("f-gr-stato").value
+  };
+  /* l'orario di ciascun incontro, con i soli campi scritti: deve restare in ordine */
+  for(var i = 0; i < l.length; i++){
+    var a = inizio || l[i].inizio, b = fine || l[i].fine;
+    if((inizio || fine) && a && b && !oreFra(a, b))
+      return erroreFsl("gruppo-errore", "Con questo orario la fine verrebbe prima dell'inizio nell'incontro del " + l[i].data + ".");
+  }
+  var nulla = !inizio && !fine && !giorni && !campi.esperto && !campi.tutor && !campi.argomento && !campi.luogo && !campi.stato;
+  if(nulla) return erroreFsl("gruppo-errore", "Non hai scritto nessuna modifica: i campi vuoti lasciano gli incontri come sono.");
+
+  var adesso = Date.now();
+  l.forEach(function(v0){
+    var v = Object.assign({}, v0);
+    if(inizio) v.inizio = inizio;
+    if(fine) v.fine = fine;
+    v.durata = oreFra(v.inizio, v.fine);
+    if(giorni && v.data) v.data = spostaIso(v.data, giorni);
+    ["esperto", "tutor", "argomento", "luogo", "stato"].forEach(function(k){ if(campi[k]) v[k] = campi[k]; });
+    v.titolo = titoloFsl(v);
+    v.aggiornato = v.mano = adesso;
+    stato.voci[v.id] = v;
+  });
+  dlgFslGruppo.close();
+  scriviLocale();
+  disegna();
+  notaFlash((l.length === 1 ? "1 incontro modificato" : l.length + " incontri modificati") + ".");
+  return true;
+}
+
+document.getElementById("form-fsl-gruppo").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  salvaGruppoFsl();
+});
+document.getElementById("btn-gruppo-annulla").addEventListener("click", function(){ dlgFslGruppo.close(); });
 
 /* ============ la finestra dell'incontro ============ */
 var dlgFsl = document.getElementById("dlg-fsl");
@@ -13037,6 +13266,10 @@ document.addEventListener("click", function(ev){
     }
     else if(c==="fsl-nuovo") apriFsl(null);
     else if(c==="fsl-serie") apriSerieFsl();
+    else if(c==="fsl-scegli-tutti") scegliTuttiFsl();
+    else if(c==="fsl-gruppo-modifica") apriGruppoFsl(false);
+    else if(c==="fsl-gruppo-sposta") apriGruppoFsl(true);
+    else if(c==="fsl-gruppo-elimina") eliminaSceltiFsl();
     else if(c==="att-nuova") apriAttivita(registroDiVista(cmd.dataset.registro), null);
     else if(c==="att-resoconto") stampaResoconto(registroDiVista(cmd.dataset.registro), cmd.dataset.anno || "");
     else if(c==="esporta-pdf") esportaPdf();
@@ -13201,8 +13434,10 @@ document.addEventListener("click", function(ev){
     if(stato.vista!=="prossimi") cambiaVista("prossimi"); else disegnaProssimi();
     return;
   }
+  /* «Altro» apre il menu con le sezioni che non stanno nella barra */
+  if(ev.target.closest("#btn-altro")){ menu(cassetto.hidden); return; }
   var tab=ev.target.closest(".tab");
-  if(tab){ cambiaVista(tab.dataset.vista); return; }
+  if(tab && tab.dataset.vista){ cambiaVista(tab.dataset.vista); return; }
 });
 /* Mentre la lettura procede la vista viene ridisegnata a ogni passata: quello
    che il docente sta scrivendo nei campi del protocollo va perciò tenuto da
@@ -13312,6 +13547,7 @@ var cassetto=document.getElementById("cassetto"), velo=document.getElementById("
 function menu(apri){
   cassetto.hidden=!apri; velo.hidden=!apri;
   document.getElementById("btn-menu").setAttribute("aria-expanded", apri?"true":"false");
+  document.getElementById("btn-altro").setAttribute("aria-expanded", apri?"true":"false");
   if(apri){
     Array.prototype.forEach.call(document.querySelectorAll("[data-vista-menu]"), function(b){
       b.setAttribute("aria-current", b.dataset.vistaMenu===stato.vista ? "true":"false");
@@ -13357,7 +13593,7 @@ document.getElementById("btn-tema").addEventListener("click", function(){
 document.addEventListener("keydown", function(ev){
   if(ev.key==="n" && !ev.metaKey && !ev.ctrlKey && !ev.altKey){
     var t=ev.target.tagName;
-    if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||dlg.open||dlgAtt.open||dlgFsl.open||dlgFslSerie.open) return;
+    if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||dlg.open||dlgAtt.open||dlgFsl.open||dlgFslSerie.open||dlgFslGruppo.open) return;
     ev.preventDefault();
     if(stato.vista==="fsl") apriFsl(null);
     else if(registroDiVista(stato.vista)) apriAttivita(registroDiVista(stato.vista), null);
